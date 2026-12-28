@@ -36,6 +36,10 @@ You can change every number. They are for learning: a busy server passes them ev
 
 Replies from a server go to many ports on the client, which looks like a scan. So the port rule only counts packets that open a connection.
 
+## Tested on a real scan
+
+A real nmap scan of my own lab machine was recorded in Wireshark and loaded into the tool. It flagged the scan: 1,000 ports tried, score 55. [See the result](results/README.md).
+
 ## Samples
 
 `samples/` holds four made-up captures: normal traffic, high volume, a network scan, and a mix.
