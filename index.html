@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from sending anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Load a Wireshark CSV and see which traffic deserves a closer look. Runs only in your browser.">
+<title>Network Traffic Triage Tool</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Tools">
+  <a href="https://slumpy-grumpy.github.io/phishing-email-analyser/">Phishing emails</a>
+  <a href="index.html" aria-current="page">Network traffic</a>
+  <a href="https://slumpy-grumpy.github.io/windows-event-triage/">Windows events</a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Network Traffic Triage Tool</h1>
+    <p>Load a Wireshark packet list and see which computers deserve a closer look, and why.</p>
+    <p class="private">Your packet data is analysed inside this browser. It is not uploaded, stored or sent to anyone.</p>
+  </div>
+  <section class="panel inputs" aria-labelledby="in-title">
+    <h2 id="in-title">Your capture</h2>
+    <div class="drop" id="drop"><label for="file">Choose a Wireshark CSV, or drop it here</label><input id="file" type="file" accept=".csv,.txt"></div>
+    <div class="samples"><p>No file? Try made-up data:</p><div class="row" id="samples"></div></div>
+    <details><summary>Settings</summary>
+      <p>Thresholds depend on the network. A busy server can send thousands of packets normally, while the same from a printer would be strange. These defaults are for learning, not universal limits.</p>
+      <div class="settings"><label>Packets from one source<input type="number" id="packets" min="1" max="100000" value="50"></label><label>Destinations from one source<input type="number" id="hosts" min="1" max="100000" value="10"></label><label>Ports tried on one destination<input type="number" id="ports" min="1" max="100000" value="10"></label><label>ICMP packets<input type="number" id="icmp" min="1" max="100000" value="30"></label><label>DNS packets<input type="number" id="dns" min="1" max="100000" value="30"></label><label>Packets to one destination<input type="number" id="pair" min="1" max="100000" value="40"></label><label>New connection attempts<input type="number" id="syn" min="1" max="100000" value="20"></label></div>
+      <div class="row"><button type="button" id="reset">Reset defaults</button></div>
+    </details>
+    <div id="status" class="status" role="status"></div>
+  </section>
+  <div id="results" hidden>
+    <section aria-labelledby="over-title"><h2 id="over-title">Overview</h2><div id="overview"></div></section>
+    <section class="verdict" aria-labelledby="find-title">
+      <div><h2 id="find-title">Worth investigating</h2><p class="big" id="level"></p><p>A detection is a reason to look, not proof that an attacker is there.</p></div>
+      <div id="receipt"></div>
+    </section>
+    <section aria-label="Findings"><div class="filters"><label>Source<select id="f-source"></select></label><label>Destination<select id="f-dest"></select></label><label>Protocol<select id="f-proto"></select></label><label>Priority<select id="f-sev"></select></label><label>Search<input id="f-text" type="search"></label></div><div id="findings"></div></section>
+    <section class="two" id="charts" aria-label="Traffic"></section><section aria-label="Packets"><h2>Packets</h2><div id="packets-table"></div></section>
+  </div>
+  <section aria-label="Help">
+    <details><summary>How to export from Wireshark</summary>
+      <ol><li>Capture traffic, then stop.</li><li>Choose File, Export Packet Dissections, As CSV.</li><li>Open the saved file here.</li></ol></details>
+    <details><summary>How to think like an analyst</summary>
+      <ol><li>Notice what looks unusual.</li><li>Find the source and the destination.</li><li>See which protocol it uses.</li><li>Ask whether this is expected for that device.</li><li>Look for other signs that support it.</li><li>Compare with other records, such as endpoint or firewall logs.</li><li>Decide whether to investigate further.</li></ol>
+      <p class="quote">Detection tells an analyst where to look. Investigation determines what actually happened.</p></details>
+    <details><summary>What it cannot do</summary>
+      <p>A CSV holds far less than the full capture. Encrypted traffic hides its content. Behind a router, many devices can share one address. Port and connection rules need the Info column.</p></details>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Educational network triage tool. Alerts show activity worth investigating and do not prove malicious behaviour. Only analyse traffic from networks you own or are authorised to monitor.</p></div></footer>
+<script src="csv.js"></script><script src="engine.js"></script><script src="samples.js"></script><script src="ui.js"></script><script src="app.js"></script>
+</body>
+</html>
