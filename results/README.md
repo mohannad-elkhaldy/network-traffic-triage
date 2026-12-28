@@ -32,4 +32,4 @@ The tool suggests looking for `[SYN, ACK]` replies, because those ports are open
 - It is one scan, inside one machine, with very little other traffic. A slow scan hidden in a busy network would be harder to spot.
 - All four findings come from the same scan. They are not four separate problems.
 
-The capture is not included. The test was done with the help of an AI assistant.
+The capture is not included.

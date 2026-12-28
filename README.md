@@ -59,4 +59,4 @@ Raw `.pcapng` files, time windows, and a report to download.
 
 `node --test tests/tools.test.js` with Node 20 or newer. The tests cover the demos, broken files and the privacy settings.
 
-Built as a learning project with an AI coding assistant. The idea comes from [a video by The Social Dork](https://www.youtube.com/watch?v=nuYT-fZgAVk).
+Built as a learning project. The idea comes from [a video by The Social Dork](https://www.youtube.com/watch?v=nuYT-fZgAVk).
